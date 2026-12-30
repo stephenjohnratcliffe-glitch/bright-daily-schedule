@@ -358,8 +358,11 @@
     </header>
 
     <div id="installTip" class="install-tip" role="note">
-      <span><strong>iPhone tip:</strong> Tap Safari's Share icon, then <strong>Add to Home Screen</strong> for a 1-tap app icon.</span>
-      <button id="dismissInstall" type="button" aria-label="Dismiss tip">×</button>
+      <span id="installTipText"></span>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button id="installNowBtn" type="button" class="btn-primary hidden" style="padding:5px 10px;font-size:12px;">Install</button>
+        <button id="dismissInstall" type="button" aria-label="Dismiss tip">×</button>
+      </div>
     </div>
 
     <nav class="tabs" aria-label="Views">
@@ -622,16 +625,53 @@
     let state = loadState();
     let activeView = 'daily';
 
-    // Show iPhone Add-to-Home-Screen tip only on iOS Safari when not already installed
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-    if (isIOS && !isStandalone && !state.tipDismissed) {
-      document.getElementById('installTip').classList.add('show');
+    // Register offline service worker (enables native Install App on Pixel / Android Chrome & offline use)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
+
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    const installTip = document.getElementById('installTip');
+    const installTipText = document.getElementById('installTipText');
+    const installNowBtn = document.getElementById('installNowBtn');
+    let deferredInstallPrompt = null;
+
+    if (!isStandalone && !state.tipDismissed) {
+      if (isIOS) {
+        installTipText.innerHTML = '<strong>iPhone tip:</strong> Tap Safari\'s Share icon, then <strong>Add to Home Screen</strong>.';
+        installTip.classList.add('show');
+      } else if (isAndroid) {
+        installTipText.innerHTML = '<strong>Pixel tip:</strong> Tap Chrome\'s menu (⋮) → <strong>Add to Home screen</strong> / <strong>Install app</strong>.';
+        installTip.classList.add('show');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone && !state.tipDismissed) {
+        installTipText.innerHTML = '<strong>Install Bright\'s Day</strong> on your home screen for 1-tap offline access.';
+        installNowBtn.classList.remove('hidden');
+        installTip.classList.add('show');
+      }
+    });
+
+    installNowBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installTip.classList.remove('show');
+    });
+
     document.getElementById('dismissInstall').addEventListener('click', () => {
       state.tipDismissed = true;
       saveState();
-      document.getElementById('installTip').classList.remove('show');
+      installTip.classList.remove('show');
     });
 
     function getSmartDefaultDay() {
