@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bright's Day" />
+  <meta name="theme-color" content="#1e3a5f" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bright's Daily Schedule — Spring 2027</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="icon-180.png" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #526071;
+      --primary: #1e3a5f;
+      --primary-fg: #ffffff;
+      --accent-bg: #e8f0fa;
+      --accent-fg: #1e3a5f;
+      --warn-bg: #fef7e6;
+      --warn-border: #f59e0b;
+      --warn-fg: #92400e;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-fg: #065f46;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+      --info-fg: #1e40af;
+      --danger: #dc2626;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-soft: #1c2842;
+        --border: #263450;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --accent-bg: #1e3152;
+        --accent-fg: #93c5fd;
+        --warn-bg: #2a2112;
+        --warn-border: #d97706;
+        --warn-fg: #fcd34d;
+        --ok-bg: #0e2920;
+        --ok-border: #10b981;
+        --ok-fg: #6ee7b7;
+        --info-bg: #13233d;
+        --info-border: #3b82f6;
+        --info-fg: #93c5fd;
+        --danger: #f87171;
+        --shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px calc(env(safe-area-inset-bottom, 0px) + 32px);
+    }
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--primary); color: var(--primary-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 17px; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { margin: 1px 0 0; font-size: 12px; color: var(--muted); }
+    .quick-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px; font-weight: 600;
+      padding: 7px 11px; border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    /* iOS install banner */
+    .install-tip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-bg);
+      color: var(--accent-fg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .install-tip.show { display: flex; }
+    .install-tip button {
+      border: 0; background: transparent; color: inherit;
+      font-size: 16px; font-weight: 700; padding: 2px 6px; cursor: pointer;
+    }
+
+    /* Main Nav Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 600;
+      padding: 9px 6px; border-radius: 10px; cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); }
+
+    .hidden { display: none !important; }
+    .stack > * + * { margin-top: 12px; }
+
+    /* Context Banner */
+    .context-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 12px; font-size: 12.5px; color: var(--muted);
+    }
+    .pill-tag {
+      display: inline-block; flex-shrink: 0;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      background: var(--accent-bg); color: var(--accent-fg);
+    }
+    .pill-primary {
+      background: var(--primary); color: var(--primary-fg);
+    }
+
+    /* Day Strip */
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .day-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 9px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+    .day-btn:active { transform: scale(0.97); }
+    .day-btn .d-name { font-size: 13.5px; font-weight: 700; }
+    .day-btn .d-tag { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .day-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .day-btn.active .d-tag { color: rgba(255, 255, 255, 0.85); }
+
+    /* Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 520px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted);
+    }
+    .hero-val { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+    .subtext { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* Alert box */
+    .alert {
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+    .alert.warning { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-fg); }
+    .alert.success { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
+    .alert.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-fg); }
+
+    /* Checklist */
+    .progress-track {
+      height: 6px; background: var(--surface-soft); border-radius: 999px;
+      overflow: hidden; margin: 10px 0 12px;
+    }
+    .progress-fill {
+      height: 100%; background: var(--primary); border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .group-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted);
+      margin: 12px 0 7px;
+    }
+    .check-list { display: flex; flex-direction: column; gap: 7px; }
+    .check-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .check-label {
+      display: flex; align-items: flex-start; gap: 11px; flex: 1; min-width: 0;
+      cursor: pointer; user-select: none;
+    }
+    .check-label input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .box {
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 2px solid var(--muted);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .box svg { width: 14px; height: 14px; opacity: 0; color: #fff; transition: opacity 0.15s; }
+    .check-label input:checked + .box { background: var(--primary); border-color: var(--primary); }
+    .check-label input:checked + .box svg { opacity: 1; }
+    .check-copy { min-width: 0; flex: 1; }
+    .check-title { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
+    .check-note { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .check-label input:checked ~ .check-copy { text-decoration: line-through; opacity: 0.52; }
+    .btn-del {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 18px; line-height: 1; padding: 4px 6px; cursor: pointer;
+    }
+    .btn-del:hover { color: var(--danger); }
+
+    .add-form { display: flex; gap: 8px; margin-top: 8px; }
+    .add-form input {
+      flex: 1; min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--bg); color: var(--text);
+      border-radius: 10px; padding: 9px 12px; font-size: 14px;
+    }
+    .add-form input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+    .btn-primary {
+      border: 0; background: var(--primary); color: var(--primary-fg);
+      border-radius: 10px; padding: 9px 14px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .tl-row {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .tl-time {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 8px;
+      background: var(--accent-bg); color: var(--accent-fg);
+    }
+    .tl-body p { margin: 0; font-size: 13.5px; font-weight: 600; }
+    .tl-body span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Week cards */
+    .week-card {
+      width: 100%; text-align: left; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 15px; box-shadow: var(--shadow);
+      color: var(--text); display: block;
+    }
+    .week-card:active { transform: scale(0.99); }
+    .week-meta { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 8px; font-size: 13px; }
+    @media (min-width: 520px) { .week-meta { grid-template-columns: 1fr 1.3fr 1.1fr; } }
+    .week-meta .k { color: var(--muted); }
+
+    /* Term dates */
+    .date-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .date-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    @media (min-width: 520px) {
+      .date-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+    }
+    .date-pill { font-size: 12px; font-weight: 700; color: var(--accent-fg); flex-shrink: 0; }
+    .topic-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .topic-box h3 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; }
+    .topic-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    ul.clean-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    ul.clean-list li { margin-bottom: 6px; }
+    ul.clean-list strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="avatar">B</div>
+        <div>
+          <h1>Bright's Day</h1>
+          <p>Year 1 · Spring Term 2027</p>
+        </div>
+      </div>
+      <div class="quick-btns">
+        <button id="btnToday" class="btn-ghost" type="button">Today</button>
+        <button id="btnTomorrow" class="btn-ghost" type="button">Tomorrow</button>
+      </div>
+    </header>
+
+    <div id="installTip" class="install-tip" role="note">
+      <span><strong>iPhone tip:</strong> Tap Safari's Share icon, then <strong>Add to Home Screen</strong> for a 1-tap app icon.</span>
+      <button id="dismissInstall" type="button" aria-label="Dismiss tip">×</button>
+    </div>
+
+    <nav class="tabs" aria-label="Views">
+      <button data-view="daily" class="tab-btn active" type="button">Daily Kit</button>
+      <button data-view="week" class="tab-btn" type="button">Full Week</button>
+      <button data-view="term" class="tab-btn" type="button">Term &amp; Topics</button>
+    </nav>
+
+    <!-- DAILY VIEW -->
+    <main id="view-daily" class="stack">
+      <div id="contextBanner" class="context-banner hidden">
+        <span id="contextBannerText"></span>
+        <span id="contextBadge" class="pill-tag"></span>
+      </div>
+
+      <div class="day-strip" role="tablist" aria-label="School days">
+        <button data-day="mon" class="day-btn" type="button"><span class="d-name">Mon</span><span class="d-tag">Swim ×2</span></button>
+        <button data-day="tue" class="day-btn" type="button"><span class="d-name">Tue</span><span class="d-tag">Forest</span></button>
+        <button data-day="wed" class="day-btn" type="button"><span class="d-name">Wed</span><span class="d-tag">PE+Draw</span></button>
+        <button data-day="thu" class="day-btn" type="button"><span class="d-name">Thu</span><span class="d-tag">PE+Dance</span></button>
+        <button data-day="fri" class="day-btn" type="button"><span class="d-name">Fri</span><span class="d-tag">Perform</span></button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top">
+            <span class="eyebrow">Wear to School</span>
+            <span id="wearBadge" class="pill-tag"></span>
+          </div>
+          <p id="wearMain" class="hero-val"></p>
+          <p id="wearSub" class="subtext"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="eyebrow">Pick-Up &amp; After School</span>
+            <span id="pickupTimeBadge" class="pill-tag pill-primary"></span>
+          </div>
+          <p id="afterSchoolTitle" class="hero-val"></p>
+          <p id="afterSchoolDetails" class="subtext"></p>
+        </div>
+      </div>
+
+      <div id="dayAlert" class="alert hidden"></div>
+
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div style="font-size:15px;font-weight:700;">Packing Checklist</div>
+            <div id="progressLabel" style="font-size:12px;color:var(--muted);">0 of 0 packed</div>
+          </div>
+          <button id="btnResetDay" class="btn-ghost" type="button">Reset</button>
+        </div>
+
+        <div class="progress-track"><div id="progressBar" class="progress-fill" style="width:0%"></div></div>
+
+        <div id="specialSection">
+          <div class="group-label">Special for <span id="specialDayName"></span></div>
+          <div id="specialList" class="check-list"></div>
+        </div>
+
+        <div class="group-label">Every School Day</div>
+        <div id="everydayList" class="check-list"></div>
+
+        <div class="group-label">Extra One-Off Notes</div>
+        <div id="customList" class="check-list"></div>
+        <form id="addCustomForm" class="add-form">
+          <input id="customInput" type="text" placeholder="Add reminder (e.g. Return wellies, cake sale)..." />
+          <button type="submit" class="btn-primary">Add</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;">During School &amp; Clubs</div>
+        <div id="timelineList" class="timeline"></div>
+      </div>
+    </main>
+
+    <!-- WEEK VIEW -->
+    <section id="view-week" class="stack hidden">
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;">Spring 2027 — Week at a Glance</div>
+        <p class="subtext" style="margin-top:3px;">Tap any day to jump into its packing checklist.</p>
+      </div>
+      <div id="weekCards" class="stack"></div>
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;">Everyday Reminders (Mon–Fri)</div>
+        <ul class="clean-list">
+          <li><strong>Water bottle</strong> is essential every day.</li>
+          <li><strong>Coat &amp; jumper/cardigan</strong> every day.</li>
+          <li><strong>Nightly reading:</strong> revise speed sounds at the start, ask questions at the end, and sign the homework diary.</li>
+          <li><strong>Wellies kept at school:</strong> worn most break times + Forest School — return after holidays &amp; check sizing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TERM & TOPICS VIEW -->
+    <section id="view-term" class="stack hidden">
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Spring &amp; Summer 2027 Key Dates</div>
+        <div id="datesList"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;">What Bright Is Learning (Spring 2027)</div>
+        <p class="subtext" style="margin:3px 0 12px;">Easy prompts for the school run &amp; dinner table.</p>
+        <div class="grid-2">
+          <div class="topic-box">
+            <h3>1st Half-Term: Polar Lands</h3>
+            <p>Polar animals &amp; adaptations, continents, hot vs cold regions, early polar explorers, polar art &amp; mammals (carnivore, herbivore, omnivore).</p>
+          </div>
+          <div class="topic-box">
+            <h3>2nd Half-Term: Castles</h3>
+            <p>Life in the past &amp; Kent castles, castle art, Google Slides "All About Me", and "The Happy, Healthy Me Recipe Book".</p>
+          </div>
+          <div class="topic-box">
+            <h3>Forest School &amp; Computing</h3>
+            <p>Fire circle rules, collecting firewood, cooking on fire, making wooden characters. Coding on ScratchJR before half-term; typing &amp; Slides after.</p>
+          </div>
+          <div class="topic-box">
+            <h3>French, Maths &amp; Music</h3>
+            <p>French story <em>Hugo Le hérisson</em> (days, weather, clothes, clay hedgehog). Maths: place value to 50, counting in 2s/5s/10s, doubles to 10, cm &amp; mass.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DAYS_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri'];
+
+    const EVERYDAY_ITEMS = [
+      { id: 'water', label: 'Water bottle', note: 'Essential every day' },
+      { id: 'coat', label: 'Coat & jumper / cardigan', note: 'Every day' },
+      { id: 'bookbag', label: 'Bookbag, reading book & signed homework diary', note: 'Nightly reading + speed sounds' }
+    ];
+
+    const SCHEDULE = {
+      mon: {
+        name: 'Monday',
+        wear: 'PE kit',
+        wearBadge: 'PE Kit',
+        wearSub: 'Wear PE kit to school for afternoon swimming (starts Mon 11 Jan).',
+        pickupBadge: 'King\'s 4:10pm',
+        afterTitle: 'King\'s Learn to Swim (Stage 3)',
+        afterDetails: '4:10pm at King\'s School Sports Centre (St Stephens Rd, Canterbury). Starts Mon 4 Jan for 10 weeks (ends 21 Mar). Arrive ≤10 mins early.',
+        alertType: 'warning',
+        alertText: 'Double-swim day + parking reminder: Register car reg on Reception touch-screen at King\'s for the free 2-hr permit (£100 fine if missed). No phones/smartwatches in changing rooms. School swim starts 11 Jan; King\'s starts 4 Jan (even on INSET day!).',
+        specialItems: [
+          { id: 'school-swim', label: 'School swimming bag (separate roomy bag — NOT bookbag)', note: 'Towel, costume, goggles, swim hat · starts Mon 11 Jan' },
+          { id: 'kings-swim', label: 'Fresh / dry swim kit & towel for King\'s 4:10pm', note: 'Second towel & dry costume for Stage 3 lesson' }
+        ],
+        timeline: [
+          { time: 'Morning', title: 'Drop-off in PE kit', detail: 'Separate swimming bag with roomy opening so Bright can pack independently.' },
+          { time: 'PM (from 11 Jan)', title: 'School PM Swimming (Terms 3–6)', detail: 'Check for verrucas (supply verruca sock if needed).' },
+          { time: '4:10pm (from 4 Jan)', title: 'King\'s Learn to Swim — Stage 3', detail: 'King\'s School Sports Centre · Arrive by 4:00pm & log car reg at Reception.' }
+        ]
+      },
+      tue: {
+        name: 'Tuesday',
+        wear: 'Forest School clothes',
+        wearBadge: 'Forest Kit',
+        wearSub: 'Wellies kept at school (worn for Forest School & most break times).',
+        pickupBadge: '4:45pm',
+        afterTitle: 'Pre-Prep Speech & Drama Club',
+        afterDetails: 'With Mrs Taylor · Collect at 4:45pm from Main Entrance.',
+        alertType: 'info',
+        alertText: 'Wet & muddy kit reminder: Pack full school uniform to change into every Tuesday, and check wellies are back at school & still fit.',
+        specialItems: [
+          { id: 'tue-uniform', label: 'School uniform to change into', note: 'Needed every week after wet/muddy Forest School' },
+          { id: 'tue-wellies', label: 'Check wellies are at school (and still fit)', note: 'Fire circle, tools & woodland walks' }
+        ],
+        timeline: [
+          { time: 'Morning', title: 'Drop-off in Forest School clothes', detail: 'Warm layers + waterproofs as needed; bring uniform bag.' },
+          { time: 'School Day', title: 'Forest School', detail: 'Fire circle rules, firewood & cooking, tools, wooden characters, woodland walks.' },
+          { time: 'Until 4:45pm', title: 'Speech & Drama Club (Mrs Taylor)', detail: 'Collect from Main Entrance at 4:45pm.' }
+        ]
+      },
+      wed: {
+        name: 'Wednesday',
+        wear: 'PE kit (all day)',
+        wearBadge: 'PE Kit',
+        wearSub: 'Does NOT change back into uniform on Wednesdays — stays in PE kit all day.',
+        pickupBadge: '4:45pm',
+        afterTitle: 'Pre-Prep Drawing Club',
+        afterDetails: 'With Mrs Carroll · Collect at 4:45pm from Main Entrance.',
+        alertType: 'success',
+        alertText: 'Lightest bag day: No spare uniform needed today — Bright stays in PE kit all day.',
+        specialItems: [],
+        timeline: [
+          { time: 'Morning', title: 'Drop-off in PE kit', detail: 'No extra uniform bag required.' },
+          { time: 'School Day', title: 'PE (Outdoors or Hall)', detail: 'Throwing, catching, kicking, team games & gymnastics.' },
+          { time: 'Until 4:45pm', title: 'Drawing Club (Mrs Carroll)', detail: 'Collect from Main Entrance at 4:45pm.' }
+        ]
+      },
+      thu: {
+        name: 'Thursday',
+        wear: 'PE kit',
+        wearBadge: 'PE Kit',
+        wearSub: 'Unlike Wednesday, Year 1 DOES change back into school uniform on Thursdays.',
+        pickupBadge: '4:45pm',
+        afterTitle: 'Dance Club (Miss Sophie\'s Academy)',
+        afterDetails: 'Pre-Prep Dance ECA · Collect at 4:45pm from Main Entrance.',
+        alertType: 'warning',
+        alertText: 'Don\'t forget the uniform bag: Thursday is PE kit IN, school uniform PACKED to change into (unlike Wednesday).',
+        specialItems: [
+          { id: 'thu-uniform', label: 'School uniform to change into', note: 'Required on Thursdays after PE' }
+        ],
+        timeline: [
+          { time: 'Morning', title: 'Drop-off in PE kit + uniform bag', detail: 'PE could be outdoors or in the hall.' },
+          { time: 'School Day', title: 'PE (Outdoors or Hall)', detail: 'Changes back into school uniform afterwards.' },
+          { time: 'Until 4:45pm', title: 'Dance Club (Miss Sophie\'s Academy)', detail: 'Collect from Main Entrance at 4:45pm.' }
+        ]
+      },
+      fri: {
+        name: 'Friday',
+        wear: 'School uniform',
+        wearBadge: 'Uniform',
+        wearSub: 'Normal school uniform day — no school PE or after-school club.',
+        pickupBadge: 'Perform 4:00pm',
+        afterTitle: 'Perform · 4:00pm',
+        afterDetails: 'Faversham West Community Centre · Standard school pickup beforehand.',
+        alertType: 'info',
+        alertText: 'Friday turnaround: Standard school pickup, then head to Faversham West Community Centre for Perform at 4:00pm.',
+        specialItems: [
+          { id: 'fri-snack', label: 'After-school snack for Perform', note: 'Quick bite between pickup and 4:00pm class' }
+        ],
+        timeline: [
+          { time: 'Morning', title: 'Drop-off in full school uniform', detail: 'Everyday essentials only.' },
+          { time: 'End of School', title: 'Standard School Pickup', detail: 'No after-school club at school today.' },
+          { time: '4:00pm', title: 'Perform', detail: 'Faversham West Community Centre.' }
+        ]
+      }
+    };
+
+    const KEY_DATES = [
+      { date: 'Mon 4 Jan 2027', title: 'Staff INSET Day · King\'s Swim Starts', note: 'No school, but King\'s Stage 3 swimming starts at 4:10pm!' },
+      { date: 'Tue 5 Jan 2027', title: 'First Day of Spring Term (Forest School!)', note: 'Return wellies (check size) and pack uniform to change into.' },
+      { date: 'Mon 11 Jan 2027', title: 'School PM Swimming Starts', note: 'Every Monday afternoon (Terms 3–6) — separate roomy swim bag.' },
+      { date: 'Fri 12 Feb 2027', title: 'February Half-Term Begins', note: 'Topic switches from Polar Lands → Castles after half-term.' },
+      { date: 'Sun 21 Mar 2027', title: 'King\'s Swim Lent Term Ends', note: '10-week Stage 3 block finishes.' },
+      { date: 'Fri 26 Mar 2027', title: 'Easter Holiday Begins', note: 'End of Spring Term.' },
+      { date: 'Sat 29 May 2027', title: 'Summer Half-Term Holiday', note: 'School calendar.' },
+      { date: 'Thu 8 Jul 2027', title: 'End of School Year', note: 'Summer holiday starts Fri 9 Jul.' }
+    ];
+
+    const STORAGE_KEY = 'bright_daily_spring27_v1';
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { checked: {}, custom: {}, tipDismissed: false };
+      } catch {
+        return { checked: {}, custom: {}, tipDismissed: false };
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let state = loadState();
+    let activeView = 'daily';
+
+    // Show iPhone Add-to-Home-Screen tip only on iOS Safari when not already installed
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    if (isIOS && !isStandalone && !state.tipDismissed) {
+      document.getElementById('installTip').classList.add('show');
+    }
+    document.getElementById('dismissInstall').addEventListener('click', () => {
+      state.tipDismissed = true;
+      saveState();
+      document.getElementById('installTip').classList.remove('show');
+    });
+
+    function getSmartDefaultDay() {
+      const now = new Date();
+      const dow = now.getDay();
+      const hour = now.getHours() + now.getMinutes() / 60;
+      const map = [null, 'mon', 'tue', 'wed', 'thu', 'fri', null];
+      if (dow === 0 || dow === 6) {
+        return { day: 'mon', mode: 'weekend', text: 'Weekend — showing Monday\'s kit to prep ahead.', badge: 'Next School Day' };
+      }
+      if (hour >= 15.5) {
+        const nextDay = DAYS_ORDER[dow === 5 ? 0 : dow];
+        return { day: nextDay, mode: 'evening', text: `Evening prep — showing ${SCHEDULE[nextDay].name}'s kit.`, badge: 'Pack Tonight' };
+      }
+      return { day: map[dow], mode: 'today', text: `Today is ${SCHEDULE[map[dow]].name}.`, badge: 'Today' };
+    }
+
+    function getDayOffset(tomorrow) {
+      const d = new Date();
+      if (tomorrow) d.setDate(d.getDate() + 1);
+      const dow = d.getDay();
+      return (dow === 0 || dow === 6) ? 'mon' : DAYS_ORDER[dow - 1];
+    }
+
+    const smart = getSmartDefaultDay();
+    let activeDay = smart.day;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderViews() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === activeView);
+      });
+      ['daily', 'week', 'term'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== activeView);
+      });
+    }
+
+    function makeCheckItem(dayKey, item, isCustom) {
+      const key = `${dayKey}:${item.id}`;
+      const wrap = document.createElement('div');
+      wrap.className = 'check-item';
+
+      const label = document.createElement('label');
+      label.className = 'check-label';
+
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = !!state.checked[key];
+      input.addEventListener('change', () => {
+        state.checked[key] = input.checked;
+        saveState();
+        updateProgress();
+      });
+
+      const box = document.createElement('span');
+      box.className = 'box';
+      box.innerHTML = '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>';
+
+      const copy = document.createElement('span');
+      copy.className = 'check-copy';
+      copy.innerHTML = `<span class="check-title">${esc(item.label)}</span>` + (item.note ? `<span class="check-note">${esc(item.note)}</span>` : '');
+
+      label.append(input, box, copy);
+      wrap.appendChild(label);
+
+      if (isCustom) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn-del';
+        del.setAttribute('aria-label', 'Remove item');
+        del.textContent = '×';
+        del.addEventListener('click', () => {
+          state.custom[dayKey] = (state.custom[dayKey] || []).filter(c => c.id !== item.id);
+          delete state.checked[key];
+          saveState();
+          renderDay();
+        });
+        wrap.appendChild(del);
+      }
+      return wrap;
+    }
+
+    function allDayItems(dayKey) {
+      return [...SCHEDULE[dayKey].specialItems, ...EVERYDAY_ITEMS, ...(state.custom[dayKey] || [])];
+    }
+
+    function updateProgress() {
+      const all = allDayItems(activeDay);
+      const done = all.filter(it => !!state.checked[`${activeDay}:${it.id}`]).length;
+      const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+      document.getElementById('progressLabel').textContent = (done === all.length && all.length > 0)
+        ? `All ${all.length} packed — ready to go!`
+        : `${done} of ${all.length} packed`;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function renderDay() {
+      const d = SCHEDULE[activeDay];
+      const banner = document.getElementById('contextBanner');
+      if (activeDay === smart.day && (smart.mode === 'evening' || smart.mode === 'weekend')) {
+        banner.classList.remove('hidden');
+        document.getElementById('contextBannerText').textContent = smart.text;
+        document.getElementById('contextBadge').textContent = smart.badge;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.day === activeDay);
+      });
+
+      document.getElementById('wearMain').textContent = d.wear;
+      document.getElementById('wearSub').textContent = d.wearSub;
+      document.getElementById('wearBadge').textContent = d.wearBadge;
+      document.getElementById('pickupTimeBadge').textContent = d.pickupBadge;
+      document.getElementById('afterSchoolTitle').textContent = d.afterTitle;
+      document.getElementById('afterSchoolDetails').textContent = d.afterDetails;
+
+      const alertEl = document.getElementById('dayAlert');
+      if (d.alertText) {
+        alertEl.className = 'alert ' + d.alertType;
+        alertEl.textContent = d.alertText;
+      } else {
+        alertEl.className = 'alert hidden';
+      }
+
+      const spSec = document.getElementById('specialSection');
+      const spList = document.getElementById('specialList');
+      spList.innerHTML = '';
+      document.getElementById('specialDayName').textContent = d.name;
+      if (d.specialItems.length) {
+        spSec.classList.remove('hidden');
+        d.specialItems.forEach(it => spList.appendChild(makeCheckItem(activeDay, it, false)));
+      } else {
+        spSec.classList.add('hidden');
+      }
+
+      const evList = document.getElementById('everydayList');
+      evList.innerHTML = '';
+      EVERYDAY_ITEMS.forEach(it => evList.appendChild(makeCheckItem(activeDay, it, false)));
+
+      const cuList = document.getElementById('customList');
+      cuList.innerHTML = '';
+      const customs = state.custom[activeDay] || [];
+      if (!customs.length) {
+        cuList.innerHTML = `<p style="margin:0;font-size:12.5px;color:var(--muted);font-style:italic;">No extra items added for ${d.name}.</p>`;
+      } else {
+        customs.forEach(it => cuList.appendChild(makeCheckItem(activeDay, it, true)));
+      }
+
+      const tl = document.getElementById('timelineList');
+      tl.innerHTML = '';
+      d.timeline.forEach(step => {
+        const div = document.createElement('div');
+        div.className = 'tl-row';
+        div.innerHTML = `<span class="tl-time">${esc(step.time)}</span><div class="tl-body"><p>${esc(step.title)}</p><span>${esc(step.detail)}</span></div>`;
+        tl.appendChild(div);
+      });
+
+      updateProgress();
+    }
+
+    function renderWeek() {
+      const container = document.getElementById('weekCards');
+      container.innerHTML = '';
+      DAYS_ORDER.forEach(dayKey => {
+        const d = SCHEDULE[dayKey];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'week-card';
+        const bring = d.specialItems.length ? d.specialItems.map(i => i.label).join(' · ') : 'Everyday essentials only';
+        card.innerHTML = `
+          <div class="card-top" style="margin-bottom:0;">
+            <strong style="font-size:15px;">${d.name}</strong>
+            <span class="pill-tag">${esc(d.pickupBadge)}</span>
+          </div>
+          <div class="week-meta">
+            <div><span class="k">Wear:</span> <strong>${esc(d.wear)}</strong></div>
+            <div><span class="k">Pack:</span> ${esc(bring)}</div>
+            <div><span class="k">After school:</span> <strong>${esc(d.afterTitle)}</strong></div>
+          </div>`;
+        card.addEventListener('click', () => {
+          activeDay = dayKey;
+          activeView = 'daily';
+          renderViews();
+          renderDay();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderDates() {
+      const list = document.getElementById('datesList');
+      list.innerHTML = '';
+      KEY_DATES.forEach(ev => {
+        const row = document.createElement('div');
+        row.className = 'date-row';
+        row.innerHTML = `
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">${esc(ev.title)}</div>
+            <div style="font-size:12.5px;color:var(--muted);">${esc(ev.note)}</div>
+          </div>
+          <span class="date-pill">${esc(ev.date)}</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => { activeView = btn.dataset.view; renderViews(); });
+    });
+    document.querySelectorAll('.day-btn').forEach(btn => {
+      btn.addEventListener('click', () => { activeDay = btn.dataset.day; renderDay(); });
+    });
+    document.getElementById('btnToday').addEventListener('click', () => {
+      activeDay = getDayOffset(false); activeView = 'daily'; renderViews(); renderDay();
+    });
+    document.getElementById('btnTomorrow').addEventListener('click', () => {
+      activeDay = getDayOffset(true); activeView = 'daily'; renderViews(); renderDay();
+    });
+    document.getElementById('btnResetDay').addEventListener('click', () => {
+      allDayItems(activeDay).forEach(it => delete state.checked[`${activeDay}:${it.id}`]);
+      saveState(); renderDay();
+    });
+    document.getElementById('addCustomForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('customInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.custom[activeDay] = state.custom[activeDay] || [];
+      state.custom[activeDay].push({ id: 'c-' + Date.now(), label: val, note: 'Added reminder' });
+      saveState(); input.value = ''; renderDay();
+    });
+
+    renderViews();
+    renderDay();
+    renderWeek();
+    renderDates();
+  </script>
+</body>
+</html>
