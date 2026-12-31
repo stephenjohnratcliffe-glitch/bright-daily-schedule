@@ -6,60 +6,79 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bright's Day" />
-  <meta name="theme-color" content="#1e3a5f" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0c274c" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#071426" media="(prefers-color-scheme: dark)" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Bright's Daily Schedule — Spring 2027</title>
+  <title>Bright's Daily Schedule — Lorenden Prep · Spring 2027</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
-  <link rel="icon" type="image/png" sizes="180x180" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #526071;
-      --primary: #1e3a5f;
+      --surface-soft: #ecf1f6;
+      --border: #dde3e8;
+      --text: #0c274c;
+      --muted: #5b6770;
+      --primary: #0c274c;
+      --primary-deep: #081c38;
       --primary-fg: #ffffff;
-      --accent-bg: #e8f0fa;
-      --accent-fg: #1e3a5f;
-      --warn-bg: #fef7e6;
-      --warn-border: #f59e0b;
-      --warn-fg: #92400e;
-      --ok-bg: #ecfdf5;
-      --ok-border: #10b981;
-      --ok-fg: #065f46;
-      --info-bg: #eff6ff;
-      --info-border: #3b82f6;
-      --info-fg: #1e40af;
-      --danger: #dc2626;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --crimson: #c82f3b;
+      --crimson-soft: #d7535e;
+      --crimson-bg: #fdf1f2;
+      --crimson-fg: #a6232e;
+      --gold: #d9b468;
+      --gold-soft: #f4daa6;
+      --accent-bg: #e7eef6;
+      --accent-fg: #0c274c;
+      --warn-bg: #fdf8ec;
+      --warn-border: #d9a036;
+      --warn-fg: #7c520a;
+      --ok-bg: #eef7ea;
+      --ok-border: #5a9a47;
+      --ok-fg: #26531c;
+      --info-bg: #edf3fa;
+      --info-border: #0c274c;
+      --info-fg: #0c274c;
+      --danger: #c82f3b;
+      --shadow: 0 2px 6px rgba(12, 39, 76, 0.06), 0 1px 2px rgba(12, 39, 76, 0.04);
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Rubik", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1120;
-        --surface: #131c31;
-        --surface-soft: #1c2842;
-        --border: #263450;
+        --bg: #071426;
+        --surface: #0e203a;
+        --surface-soft: #152c4d;
+        --border: #213c63;
         --text: #f1f5f9;
-        --muted: #94a3b8;
-        --primary: #3b82f6;
+        --muted: #9db0c7;
+        --primary: #1a3b6e;
+        --primary-deep: #0c274c;
         --primary-fg: #ffffff;
-        --accent-bg: #1e3152;
-        --accent-fg: #93c5fd;
-        --warn-bg: #2a2112;
-        --warn-border: #d97706;
-        --warn-fg: #fcd34d;
-        --ok-bg: #0e2920;
-        --ok-border: #10b981;
-        --ok-fg: #6ee7b7;
-        --info-bg: #13233d;
-        --info-border: #3b82f6;
-        --info-fg: #93c5fd;
-        --danger: #f87171;
-        --shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        --crimson: #e35d68;
+        --crimson-soft: #e9747e;
+        --crimson-bg: #361822;
+        --crimson-fg: #f8a8af;
+        --gold: #e6c67c;
+        --gold-soft: #f4daa6;
+        --accent-bg: #183257;
+        --accent-fg: #c9ddf5;
+        --warn-bg: #292112;
+        --warn-border: #d9a036;
+        --warn-fg: #f4daa6;
+        --ok-bg: #12291a;
+        --ok-border: #6ab054;
+        --ok-fg: #c9e1bd;
+        --info-bg: #122744;
+        --info-border: #6da0dc;
+        --info-fg: #c9ddf5;
+        --danger: #f0757f;
+        --shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
       }
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,7 +87,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       font-size: 15px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -76,28 +95,66 @@
     .app {
       max-width: 600px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px calc(env(safe-area-inset-bottom, 0px) + 32px);
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px calc(env(safe-area-inset-bottom, 0px) + 34px);
     }
-    /* Header */
+
+    /* Lorenden School Crest Header Banner */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 13px 14px;
+      margin-bottom: 13px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0c274c 0%, #143666 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 3.5px solid #d7535e;
+      box-shadow: 0 6px 18px rgba(12, 39, 76, 0.18);
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .avatar {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: var(--primary); color: var(--primary-fg);
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .crest-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(244, 218, 166, 0.35);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 17px; flex-shrink: 0;
+      flex-shrink: 0;
+      padding: 5px;
     }
-    .brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-    .brand p { margin: 1px 0 0; font-size: 12px; color: var(--muted); }
+    .crest-badge img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.02em;
+    }
+    .brand .school-kicker {
+      color: #f4daa6;
+      font-weight: 600;
+    }
     .quick-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .header .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 12px; font-weight: 600;
+      padding: 7px 10px; border-radius: 10px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .header .btn-ghost:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.2); }
     .btn-ghost {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -108,15 +165,15 @@
     }
     .btn-ghost:active { transform: scale(0.97); }
 
-    /* iOS install banner */
+    /* Install banner */
     .install-tip {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--accent-bg);
-      color: var(--accent-fg);
-      border: 1px solid var(--border);
+      background: var(--crimson-bg);
+      color: var(--crimson-fg);
+      border: 1px solid rgba(215, 83, 94, 0.28);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 12px;
@@ -142,11 +199,16 @@
     }
     .tab-btn {
       border: 0; background: transparent; color: var(--muted);
+      font-family: var(--font-sans);
       font-size: 13px; font-weight: 600;
       padding: 9px 6px; border-radius: 10px; cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
-    .tab-btn.active { background: var(--primary); color: var(--primary-fg); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      box-shadow: inset 0 -2.5px 0 var(--crimson-soft);
+    }
 
     .hidden { display: none !important; }
     .stack > * + * { margin-top: 12px; }
@@ -164,7 +226,7 @@
       background: var(--accent-bg); color: var(--accent-fg);
     }
     .pill-primary {
-      background: var(--primary); color: var(--primary-fg);
+      background: var(--crimson); color: #ffffff;
     }
 
     /* Day Strip */
@@ -177,20 +239,24 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
+      font-family: var(--font-sans);
       border-radius: 13px;
       padding: 9px 4px;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       cursor: pointer;
       box-shadow: var(--shadow);
       transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      position: relative;
+      overflow: hidden;
     }
     .day-btn:active { transform: scale(0.97); }
     .day-btn .d-name { font-size: 13.5px; font-weight: 700; }
-    .day-btn .d-tag { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .day-btn .d-tag { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .day-btn.active {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-fg);
+      box-shadow: 0 4px 12px rgba(12, 39, 76, 0.22), inset 0 -3px 0 var(--crimson-soft);
     }
     .day-btn.active .d-tag { color: rgba(255, 255, 255, 0.85); }
 
@@ -211,9 +277,21 @@
     }
     .eyebrow {
       font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--muted);
+      letter-spacing: 0.06em; color: var(--crimson);
     }
-    .hero-val { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+    .hero-val {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
     .subtext { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
 
     /* Alert box */
@@ -231,16 +309,18 @@
 
     /* Checklist */
     .progress-track {
-      height: 6px; background: var(--surface-soft); border-radius: 999px;
+      height: 7px; background: var(--surface-soft); border-radius: 999px;
       overflow: hidden; margin: 10px 0 12px;
     }
     .progress-fill {
-      height: 100%; background: var(--primary); border-radius: 999px;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--crimson-soft) 100%);
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
     .group-label {
       font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--muted);
+      letter-spacing: 0.06em; color: var(--crimson);
       margin: 12px 0 7px;
     }
     .check-list { display: flex; flex-direction: column; gap: 7px; }
@@ -265,7 +345,7 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .box svg { width: 14px; height: 14px; opacity: 0; color: #fff; transition: opacity 0.15s; }
-    .check-label input:checked + .box { background: var(--primary); border-color: var(--primary); }
+    .check-label input:checked + .box { background: var(--crimson); border-color: var(--crimson); }
     .check-label input:checked + .box svg { opacity: 1; }
     .check-copy { min-width: 0; flex: 1; }
     .check-title { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
@@ -282,11 +362,13 @@
       flex: 1; min-width: 0;
       border: 1px solid var(--border);
       background: var(--bg); color: var(--text);
+      font-family: var(--font-sans);
       border-radius: 10px; padding: 9px 12px; font-size: 14px;
     }
-    .add-form input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+    .add-form input:focus { outline: 2px solid var(--crimson-soft); outline-offset: -1px; }
     .btn-primary {
-      border: 0; background: var(--primary); color: var(--primary-fg);
+      border: 0; background: var(--crimson); color: #ffffff;
+      font-family: var(--font-sans);
       border-radius: 10px; padding: 9px 14px; font-size: 13.5px; font-weight: 600;
       cursor: pointer; flex-shrink: 0;
     }
@@ -311,8 +393,10 @@
     .week-card {
       width: 100%; text-align: left; cursor: pointer;
       background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
       border-radius: 16px; padding: 14px 15px; box-shadow: var(--shadow);
       color: var(--text); display: block;
+      font-family: var(--font-sans);
     }
     .week-card:active { transform: scale(0.99); }
     .week-meta { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 8px; font-size: 13px; }
@@ -329,26 +413,46 @@
     @media (min-width: 520px) {
       .date-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
     }
-    .date-pill { font-size: 12px; font-weight: 700; color: var(--accent-fg); flex-shrink: 0; }
+    .date-pill { font-size: 12px; font-weight: 700; color: var(--crimson); flex-shrink: 0; }
     .topic-box {
       background: var(--surface-soft); border: 1px solid var(--border);
       border-radius: 12px; padding: 12px;
     }
-    .topic-box h3 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; }
+    .topic-box h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 14.5px; font-weight: 700; color: var(--text);
+    }
     .topic-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
     ul.clean-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
     ul.clean-list li { margin-bottom: 6px; }
     ul.clean-list strong { color: var(--text); }
+
+    /* Subtle school footer */
+    .school-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      opacity: 0.85;
+    }
+    .school-footer .dot { color: var(--crimson-soft); font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="header">
       <div class="brand">
-        <div class="avatar">B</div>
+        <div class="crest-badge">
+          <img src="lorenden-crest.png" alt="Lorenden Preparatory School crest" />
+        </div>
         <div>
           <h1>Bright's Day</h1>
-          <p>Year 1 · Spring Term 2027</p>
+          <p><span class="school-kicker">Lorenden Prep</span> · Year 1 · Spring 2027</p>
         </div>
       </div>
       <div class="quick-btns">
@@ -411,7 +515,7 @@
       <div class="card">
         <div class="card-top">
           <div>
-            <div style="font-size:15px;font-weight:700;">Packing Checklist</div>
+            <div class="section-title">Packing Checklist</div>
             <div id="progressLabel" style="font-size:12px;color:var(--muted);">0 of 0 packed</div>
           </div>
           <button id="btnResetDay" class="btn-ghost" type="button">Reset</button>
@@ -436,7 +540,7 @@
       </div>
 
       <div class="card">
-        <div style="font-size:15px;font-weight:700;">During School &amp; Clubs</div>
+        <div class="section-title">During School &amp; Clubs</div>
         <div id="timelineList" class="timeline"></div>
       </div>
     </main>
@@ -444,12 +548,12 @@
     <!-- WEEK VIEW -->
     <section id="view-week" class="stack hidden">
       <div class="card">
-        <div style="font-size:15px;font-weight:700;">Spring 2027 — Week at a Glance</div>
+        <div class="section-title">Spring 2027 — Week at a Glance</div>
         <p class="subtext" style="margin-top:3px;">Tap any day to jump into its packing checklist.</p>
       </div>
       <div id="weekCards" class="stack"></div>
       <div class="card">
-        <div style="font-size:15px;font-weight:700;">Everyday Reminders (Mon–Fri)</div>
+        <div class="section-title">Everyday Reminders (Mon–Fri)</div>
         <ul class="clean-list">
           <li><strong>Water bottle</strong> is essential every day.</li>
           <li><strong>Coat &amp; jumper/cardigan</strong> every day.</li>
@@ -462,12 +566,12 @@
     <!-- TERM & TOPICS VIEW -->
     <section id="view-term" class="stack hidden">
       <div class="card">
-        <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Spring &amp; Summer 2027 Key Dates</div>
+        <div class="section-title" style="margin-bottom:4px;">Spring &amp; Summer 2027 Key Dates</div>
         <div id="datesList"></div>
       </div>
 
       <div class="card">
-        <div style="font-size:15px;font-weight:700;">What Bright Is Learning (Spring 2027)</div>
+        <div class="section-title">What Bright Is Learning (Spring 2027)</div>
         <p class="subtext" style="margin:3px 0 12px;">Easy prompts for the school run &amp; dinner table.</p>
         <div class="grid-2">
           <div class="topic-box">
@@ -489,6 +593,12 @@
         </div>
       </div>
     </section>
+
+    <footer class="school-footer">
+      <span>Lorenden Preparatory School</span>
+      <span class="dot">•</span>
+      <span>Year 1 · Spring Term 2027</span>
+    </footer>
   </div>
 
   <script>

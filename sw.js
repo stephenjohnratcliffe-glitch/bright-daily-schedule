@@ -1,8 +1,9 @@
-const CACHE_NAME = 'bright-day-v1';
+const CACHE_NAME = 'bright-day-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './lorenden-crest.png',
   './icon-180.png',
   './icon-192.png',
   './icon-512.png'
